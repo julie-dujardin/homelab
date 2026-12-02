@@ -1,0 +1,6 @@
+PROFILE=my-sso-profile
+REGION=us-west-2
+DOMAIN=my-domain
+DOMAIN_OWNER=123456789012
+NPM_REPOSITORY=my-npm-repo
+SSO_PORTAL_URL='https://my-org.awsapps.com/start/#/?tab=accounts'

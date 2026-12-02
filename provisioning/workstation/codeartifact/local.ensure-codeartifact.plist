@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>local.ensure-codeartifact</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>__HOME__/.local/bin/ensure-codeartifact.sh</string>
+		<string>--auto</string>
+		<string>--renew</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<!-- Calendar intervals, unlike StartInterval, also fire on wake when one was missed during sleep. -->
+	<key>StartCalendarInterval</key>
+	<array>
+		<dict>
+			<key>Minute</key>
+			<integer>0</integer>
+		</dict>
+		<dict>
+			<key>Minute</key>
+			<integer>30</integer>
+		</dict>
+	</array>
+	<key>StandardOutPath</key>
+	<string>__HOME__/.cache/codeartifact/launchd.log</string>
+	<key>StandardErrorPath</key>
+	<string>__HOME__/.cache/codeartifact/launchd.log</string>
+</dict>
+</plist>

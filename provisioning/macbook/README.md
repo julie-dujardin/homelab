@@ -1,15 +1,15 @@
-```bash
-brew install visual-studio-code codex claude-code@latest
-brew install iterm2 itermbrowserplugin croc htop tree wget
+## MacBook provisioning
 
-brew install git git-lfs gh withgraphite/tap/graphite pre-commit just act k6
-brew install python uv poetry n pnpm rust
+1. [Homebrew](https://brew.sh), then `brew bundle --file=../workstation/Brewfile && brew bundle`
+2. [git](../workstation/git)
+3. [zsh](../workstation/zsh), plus these plugins:
 
-brew install docker-desktop awscli aws-cdk localstack helm@3 k9s kubectx skaffold
-brew install postgresql@14 redis
+       perl -pi -e 's/^plugins=\((.*)\)$/plugins=($1 aws kubectl)/' ~/.zshrc
 
-brew install ffmpeg inkscape gimp
-brew install middleclick linearmouse
-
-brew install firefox spotify steam
-```
+4. [iTerm2](iterm2), plus iTerm2 > Install Shell Integration
+5. [VS Code](../workstation/vscode)
+6. [LinearMouse](linearmouse)
+7. [Claude Code](../workstation/claude), as a work machine. Hooks come from iTerm2's Claude Code integration.
+8. [CodeArtifact](../workstation/codeartifact)
+9. Logins: `aws sso login`, `gh auth login`, `gt auth`, Docker Desktop, `claude`, `codex`
+10. [Migrate repos from the old laptop](../workstation/migration)
