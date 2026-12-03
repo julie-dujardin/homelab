@@ -1,0 +1,14 @@
+services:
+  portainer:
+    container_name: portainer
+    image: portainer/portainer-ce:lts
+    restart: always
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/lib/ilus/portainer:/data
+    ports:
+      - 9000:9000
+
+networks:
+  default:
+    name: portainer_network

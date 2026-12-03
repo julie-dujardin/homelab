@@ -18,15 +18,14 @@ Boot menu: F11
 
 2. [Install Proxmox on Debian](https://pve.proxmox.com/wiki/Install_Proxmox_VE_on_Debian_13_Trixie)
 
-3. Install a debian VM
+3. [oh-my-zsh](https://ohmyz.sh/#install)
 
-    a. Run `vm-cloud-init.sh` as root - edit ram, cpu, storage size.
+4. [nut](https://wiki.debian.org/nut): `upsd` listens on the LAN, the VM's `nut_exporter` reads from it.
 
-    b. Install necessary software:
+5. Share `tank` over NFS with the LAN (mounted at `/mnt/tank`). The export is a ZFS property, so `/etc/exports` stays empty:
 
-        sudo apt install git htop zsh tree qemu-guest-agent nfs-common rsync
+        sudo zfs set sharenfs="rw=@192.168.1.0/24,no_subtree_check,async" tank
 
-4. Install & Setup:
-    - [oh-my-zsh](https://ohmyz.sh/#install)
-    - [docker](https://docs.docker.com/engine/install/debian/)
-    - [nut](https://wiki.debian.org/nut)
+6. [Monitoring exporters](monitoring)
+
+7. [Debian VM](../debian-vm)

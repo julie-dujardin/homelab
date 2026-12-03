@@ -1,10 +1,11 @@
 version: '3.8'
 
 services:
-  overseerr:
-    image: sctx/overseerr:latest
-    container_name: overseerr
-    hostname: overseerr
+  seerr:
+    image: ghcr.io/seerr-team/seerr:latest
+    init: true
+    container_name: seerr
+    hostname: seerr
     environment:
       - LOG_LEVEL=debug
       - TZ=Europe/Paris
@@ -31,6 +32,9 @@ services:
     restart: unless-stopped
     networks:
       - media
+    dns:
+     - 8.8.8.8
+     - 4.4.4.4
 
   flaresolverr:
     image: ghcr.io/flaresolverr/flaresolverr:latest

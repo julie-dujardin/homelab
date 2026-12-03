@@ -1,0 +1,104 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+scrape_configs:
+  # Prometheus
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # self
+  - job_name: 'debian vm'
+    static_configs:
+      - targets: ['192.168.1.167:9100']
+        labels:
+          instance: 'debian-vm'
+          job: 'node'
+      - targets: ['cadvisor:8080']
+        labels:
+          instance: 'debian-vm'
+          job: 'cadvisor'
+
+  # vps
+  - job_name: 'eu-1'
+    static_configs:
+      - targets: ['vps-3577a6c3.<tailnet>.ts.net:9100']
+        labels:
+          instance: 'eu-1'
+          job: 'node'
+      - targets: ['vps-3577a6c3.<tailnet>.ts.net:8080']
+        labels:
+          instance: 'eu-1'
+          job: 'cadvisor'
+
+  # Proxmox host
+  - job_name: 'proxmox-host'
+    static_configs:
+      - targets: ['192.168.1.174:9100']
+        labels:
+          instance: 'proxmox-host'
+          job: 'node'
+
+      - targets: ['192.168.1.174:9134']
+        labels:
+          instance: 'proxmox-host'
+          job: 'zfs'
+
+      - targets: ['192.168.1.174:9633']
+        labels:
+          instance: 'proxmox-host'
+          job: 'smartctl'
+
+      - targets: ['nut_exporter:9199']
+        labels:
+          instance: 'proxmox-host'
+          job: 'nut'
+          __metrics_path__: /ups_metrics
+          __param_ups: apc
+
+  # Desktop
+  - job_name: 'desktop'
+    static_configs:
+      - targets: ['192.168.1.116:9100']
+        labels:
+          instance: 'desktop'
+          job: 'node'
+      - targets: ['192.168.1.116:9633']
+        labels:
+          instance: 'desktop'
+          job: 'smartctl'
+      - targets: ['192.168.1.116:9400']
+        labels:
+          instance: 'desktop'
+          job: 'nvidia-dcgm'
+
+  # Proxmox API metrics
+#  - job_name: 'proxmox-api'
+#    static_configs:
+#      - targets: ['pve-exporter:9221']
+
+  - job_name: spaceguesser
+    static_configs:
+      - targets: ['vps-3577a6c3.<tailnet>.ts.net:9787']
+        labels:
+          instance: spaceguesser-vps
+
+  - job_name: spaceguesser-public
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets: ['https://api.spaceguesser.com/healthz']
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115
