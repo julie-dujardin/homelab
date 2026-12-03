@@ -7,6 +7,7 @@ services:
     environment:
       - WATCHTOWER_NOTIFICATION_URL=$NOTIFICATION_URL
       - WATCHTOWER_NOTIFICATIONS_HOSTNAME=debian0
+      - WATCHTOWER_CLEANUP=true
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
